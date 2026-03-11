@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color:#321E1E;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* Navbar */
+
+.navbar{
+    width:100%;
+    background:#4E3636;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    box-sizing:border-box;
+}
+
+.navbar h1{
+    color:#116D6E;
+}
+
+.navbar a{
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* Main container */
+
+.container{
+    width:80%;
+    max-width:900px;
+    text-align:center;
+    margin-top:30px;
+}
+
+/* Movie section */
+
+.movie{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+    background:#4E3636;
+    padding:25px;
+    border-radius:10px;
+    margin-bottom:30px;
+}
+
+.movie img{
+    width:180px;
+    border-radius:8px;
+}
+
+/* Section titles */
+
+.section-title{
+    color:#116D6E;
+    margin:25px 0;
+}
+
+/* Shows */
+
+.shows{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.card{
+    background:#4E3636;
+    padding:20px;
+    border-radius:10px;
+    width:230px;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.4);
+}
+
+.card h2{
+    font-size:16px;
+}
+
+/* Buttons */
+
+button{
+    background:#116D6E;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#CD1818;
+}
+
+.sold{
+    background:#CD1818;
+    cursor:not-allowed;
+}
+
+/* Reviews */
+
+.review{
+    background:#4E3636;
+    padding:15px;
+    border-radius:8px;
+    margin:15px auto;
+    width:70%;
+}
+
+.stars{
+    color:#CD1818;
+    margin-left:10px;
+}
+
+/* Review form */
+
+.review-form{
+    margin-top:30px;
+}
+
+textarea{
+    width:70%;
+    height:80px;
+    padding:10px;
+    border-radius:5px;
+    border:none;
+    margin-bottom:10px;
+}
+
+select{
+    padding:8px;
+    border-radius:5px;
+    border:none;
+    margin-bottom:10px;
+}
+
+.review-form button{
+    display:block;
+    margin:10px auto;
+}
+
+</style>
+    
+</head>
+<body>
+    <center>
+
+<!-- Navbar -->
+
+<div class="navbar">
+
+<h1>🎬 Pmax</h1>
+
+<a style="color: red;" href="{% url 'dashboard' %}">Dashboard</a>
+
+</div>
+
+<div class="container">
+
+<!-- Movie info -->
+
+<div class="movie">
+
+<img src="{{movie.image.url}}" alt="movie">
+
+<div>
+<h2>Title : {{movie.name}}</h2>
+<h2>Language : {{movie.language}}</h2>
+<h2>Duration : {{movie.duration}} mins</h2>
+</div>
+
+</div>
+
+<!-- Shows -->
+
+<h2 class="section-title">Available Shows</h2>
+
+<div class="shows">
+
+{% for i in shows %}
+
+<div class="card">
+
+<h2>Theatre: {{i.theatre.name}}</h2>
+<h2>Show Time: {{i.show_time}}</h2>
+<h2>Price: ₹{{i.price}}</h2>
+<h2>Available Seats: {{i.available_seats}}</h2>
+
+{% if i.available_seats > 0 %}
+<a href="{% url 'book_show' i.id %}" ><button>Book Now</button></a>
+{% else %}
+<button class="sold">Sold Out</button>
+{% endif %}
+
+</div>
+
+{% empty %}
+
+<h3>No shows available</h3>
+
+{% endfor %}
+
+</div>
+
+<!-- Reviews -->
+
+<h2 class="section-title">User Reviews</h2>
+
+{% for i in reviews %}
+
+<div class="review">
+
+<strong>{{i.user.username}}</strong>
+<span class="stars">⭐ {{i.rating}}</span>
+
+<p>{{i.comment}}</p>
+
+</div>
+
+{% empty %}
+
+<p>No reviews yet</p>
+
+{% endfor %}
+
+<!-- Review Form -->
+
+<div class="review-form">
+
+<form method="post">
+
+{% csrf_token %}
+
+<textarea name="comment" placeholder="Write your review..." required></textarea>
+
+<select name="rating" required>
+<option value="">Select Rating</option>
+<option value="5">5 - Excellent</option>
+<option value="4">4 - Good</option>
+<option value="3">3 - Average</option>
+<option value="2">2 - Bad</option>
+<option value="1">1 - Worst</option>
+</select>
+
+<button type="submit">Post Review</button>
+
+</form>
+
+</div>
+
+</div>
+</center>
+</body>
+</html>

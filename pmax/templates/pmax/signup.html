@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0b1b3b;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Signup box */
+
+.signup-box{
+    background:white;
+    padding:40px;
+    border-radius:12px;
+    width:330px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* heading */
+
+.signup-box h2{
+    margin-bottom:20px;
+}
+
+/* inputs */
+
+.signup-box input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+    transition:0.3s;
+}
+
+.signup-box input:focus{
+    outline:none;
+    border-color:#3b82f6;
+    box-shadow:0 0 6px rgba(59,130,246,0.5);
+}
+
+/* button */
+
+.signup-box button{
+    width:95%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:6px;
+    background:#2563eb;   /* slightly darker than login */
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.signup-box button:hover{
+    background:#1d4ed8;
+    transform:scale(1.05);
+}
+</style>
+  
+</head>
+<body>
+ <div class="signup-box">
+  <form action="" method="post">
+    {% csrf_token %}
+    <h2>Signup page</h2>
+    <input type="text" placeholder="Enter username" name="username" required> <br>
+
+    <input type="email" placeholder="Enter email" name="email" required> <br>
+
+    <input type="password" placeholder="Enter password" name="password" required> <br>
+
+    <button>Signup</button>
+  </form>
+
+  {% if error %}
+    <p style="color: red; font-weight: bolder;">{{error}}</p>
+  {% endif %}
+ </div>
+</body>
+</html>
